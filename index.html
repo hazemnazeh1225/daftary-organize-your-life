@@ -84,7 +84,6 @@ body{
   align-items:flex-start;
   justify-content:center;
   overflow-x:hidden;
-  transition:background-color .25s ease;
 }
 
 button,input,select{font-family:inherit;color:inherit}
@@ -178,7 +177,6 @@ body[data-theme="dark"] .desk-prop img.prop-dark{
     -5px 6px 0 var(--paper-edge),
     -18px 28px 46px rgba(0,0,0,.22),
     -5px 9px 16px rgba(0,0,0,.11);
-  transition:background-color .25s ease;
 }
 body[data-theme="dark"] .notebook{
   background-image:
@@ -229,7 +227,6 @@ body[data-theme="dark"] .notebook{
   background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.55) 0%,var(--pin-1) 32%,var(--pin-2) 100%);
   box-shadow:0 6px 12px rgba(0,0,0,.28);
   z-index:10;
-  transition:transform .15s ease;
 }
 .pin:hover{transform:translateX(-50%) scale(1.08)}
 .pin:active{transform:translateX(-50%) scale(.92)}
@@ -258,7 +255,6 @@ body[data-theme="dark"] .notebook{
   border-bottom:1.5px dashed transparent;
   padding:4px 8px;
   border-radius:6px 6px 0 0;
-  transition:border-color .15s,background .15s;
 }
 .owner-name::placeholder{color:var(--subtle);font-weight:600}
 .owner-name:hover{border-bottom-color:var(--border)}
@@ -290,7 +286,6 @@ body[data-theme="dark"] .notebook{
   background:var(--surface-alt);
   border:1px solid var(--border);
   color:var(--text);
-  transition:border-color .15s ease;
 }
 .icon-btn:hover{border-color:var(--accent)}
 .icon-btn svg{width:19px;height:19px}
@@ -318,7 +313,6 @@ body[data-theme="dark"] .notebook{
     inset 0 1px 0 rgba(255,255,255,.42),
     -7px 13px 22px rgba(0,0,0,.15),
     -2px 4px 6px rgba(0,0,0,.08);
-  transition:transform .16s ease;
   overflow:hidden;
 }
 .sticky::before{
@@ -412,7 +406,7 @@ body[data-theme="dark"] .urgent-preview{border-right-color:rgba(255,255,255,.20)
   overflow:hidden;
 }
 body[data-theme="dark"] .mini-bar{background:rgba(255,255,255,.15)}
-.mini-bar span{display:block;height:100%;border-radius:99px;background:var(--accent);width:0%;transition:width .25s ease}
+.mini-bar span{display:block;height:100%;border-radius:99px;background:var(--accent);width:0%;transition:none}
 
 /* ===== مؤقت التركيز ===== */
 .timer-card{
@@ -443,7 +437,7 @@ body[data-theme="dark"] .timer-card{
 }
 .dial svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
 .dial-track{fill:none;stroke:var(--timer-track);stroke-width:6}
-.dial-progress{fill:none;stroke:var(--accent);stroke-width:6;stroke-linecap:round;transition:stroke-dashoffset .3s linear}
+.dial-progress{fill:none;stroke:var(--accent);stroke-width:6;stroke-linecap:round;transition:none}
 .dial-progress.running{stroke:var(--ok)}
 .dial-center{text-align:center;z-index:1}
 .timer-time{font-size:32px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:.5px;line-height:1.1}
@@ -970,6 +964,72 @@ body[data-theme="white"] .toast button{color:#ffe07a}
   .steppers{margin-right:0}
   .stats-grid{grid-template-columns:repeat(2,1fr)}
 }
+
+/* زر الحساب والمزامنة */
+.owner-name-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  min-width:110px;
+  max-width:min(240px,46vw);
+  cursor:pointer;
+  font-family:inherit;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.owner-name-btn .owner-label{
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.sync-dot{
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  flex:0 0 7px;
+  background:var(--subtle);
+}
+.sync-dot.synced{background:#2f8f4e}
+.sync-dot.syncing{background:#d98a16}
+.sync-dot.offline{background:#8a8a8a}
+.sync-dot.error{background:#c94242}
+.code-input-row{display:flex;gap:8px;align-items:stretch}
+.code-input-row input{flex:1;min-width:0}
+.code-field{
+  direction:ltr;
+  text-align:center;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  letter-spacing:2px;
+  font-weight:700;
+  text-transform:uppercase;
+}
+.acc-status{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:9px 12px;
+  border-radius:10px;
+  border:1px solid var(--border);
+  background:var(--bg);
+  font-size:12.5px;
+  color:var(--muted);
+}
+.acc-hint{
+  font-size:12px;
+  line-height:1.55;
+  color:var(--muted);
+  margin:0;
+}
+.acc-foot{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  justify-content:flex-end;
+  padding:12px 16px 16px;
+}
+.acc-foot .btn-spacer{margin-left:auto}
 </style>
 <meta name="theme-color" content="#a85d0a">
 <meta name="mobile-web-app-capable" content="yes">
@@ -995,7 +1055,10 @@ body[data-theme="white"] .toast button{color:#ffe07a}
           <span class="date-stamp" id="dateStamp">الجمعة، ١٨ ديسمبر</span>
         </div>
         <div class="owner-name-wrap">
-          <input class="owner-name" id="ownerNameInput" type="text" maxlength="40" placeholder="اسمك" aria-label="اسم المستخدم">
+          <button type="button" class="owner-name owner-name-btn" id="ownerNameBtn" aria-label="الاسم ورمز المزامنة" title="الاسم ورمز المزامنة">
+            <span class="sync-dot" id="syncDot" aria-hidden="true"></span>
+            <span class="owner-label" id="ownerNameLabel">اسمك</span>
+          </button>
         </div>
         <div class="top-actions">
           <button class="icon-btn" id="themeBtn" aria-label="تغيير المظهر" title="المظهر">
@@ -1284,11 +1347,44 @@ body[data-theme="white"] .toast button{color:#ffe07a}
         </div></div>
       </div>
       <div class="backup-row">
-        <button class="btn-ghost" id="exportBtn" type="button">تصدير مشفّر</button>
+        <button class="btn-ghost" id="exportJsonBtn" type="button">تصدير JSON</button>
         <button class="btn-ghost" id="importBtn" type="button">استيراد</button>
         <button class="btn-ghost danger" id="clearAllBtn" type="button">مسح الكل</button>
         <input type="file" id="importFile" accept=".daftari,.miqat,.json,application/json" hidden="">
       </div>
+    </div>
+  </div>
+</div>
+
+<!-- نافذة الحساب والمزامنة -->
+<div class="modal" id="accountModal" role="dialog" aria-modal="true" aria-labelledby="accountModalTitle">
+  <div class="modal-box sm">
+    <div class="modal-head">
+      <h2 id="accountModalTitle">الاسم ورمز المزامنة</h2>
+      <button class="close-btn" type="button" data-close="accountModal" aria-label="إغلاق">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="field">
+        <label for="accNameInput">الاسم</label>
+        <input id="accNameInput" type="text" maxlength="40" placeholder="اكتب اسمك" autocomplete="name">
+      </div>
+      <div class="field">
+        <label for="accCodeInput">الرمز (5 حروف - 5 أرقام)</label>
+        <div class="code-input-row">
+          <input id="accCodeInput" class="code-field" type="text" maxlength="11" dir="ltr" placeholder="ABCDE-12345" autocomplete="off" spellcheck="false">
+          <button class="btn-ghost" id="genCodeBtn" type="button">توليد</button>
+        </div>
+      </div>
+      <div class="acc-status" id="accSyncStatus">
+        <span class="sync-dot" id="accSyncDot" aria-hidden="true"></span>
+        <span id="accSyncText">الوضع المحلي (على هذا الجهاز فقط)</span>
+      </div>
+      <p class="acc-hint">تُحفظ بياناتك دائماً على جهازك وتعمل بدون إنترنت (ويمكنك تصديرها JSON من نافذة الإحصاءات). عند وجود إنترنت وإدخال نفس الاسم ونفس الرمز على أي جهاز آخر ستتزامن كل بياناتك تلقائياً.</p>
+    </div>
+    <div class="acc-foot">
+      <button class="btn-ghost danger btn-spacer" id="accDisconnectBtn" type="button" hidden>فصل الرمز</button>
+      <button class="btn-ghost" id="accSyncNowBtn" type="button">مزامنة الآن</button>
+      <button class="btn-primary" id="accSaveBtn" type="button">حفظ وربط</button>
     </div>
   </div>
 </div>
@@ -1385,6 +1481,10 @@ body[data-theme="white"] .toast button{color:#ffe07a}
 
 <div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
 
+<!-- Firebase SDK للمزامنة السحابية (يعمل التطبيق بدون إنترنت بشكل طبيعي حتى لو لم تُحمَّل) -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
 <script>
 (() => {
   'use strict';
@@ -1394,6 +1494,24 @@ body[data-theme="white"] .toast button{color:#ffe07a}
   const THEMES = ['beige', 'pink', 'blue', 'white', 'dark'];
   const THEME_LABELS = { beige: 'ورق', pink: 'وردي', blue: 'أزرق', white: 'أبيض', dark: 'أسود' };
   const RING_CIRCUMFERENCE = 2 * Math.PI * 52;
+
+  /* ===== إعداد Firebase للمزامنة بين الأجهزة =====
+     الصق بيانات مشروعك من Firebase Console هنا (استبدل القيم التالية).
+     إذا تركتها كما هي، سيعمل الدفتر محلياً على جهازك فقط بدون أي أخطاء. */
+  const FIREBASE_CONFIG = {
+    apiKey: 'AIzaSyDP3MSUEHN4FgPNnKnhi8JZYGW2pk5VPQ8',
+    authDomain: 'daftary-44a60.firebaseapp.com',
+    projectId: 'daftary-44a60',
+    storageBucket: 'daftary-44a60.firebasestorage.app',
+    messagingSenderId: '167799997489',
+    appId: '1:167799997489:web:4ad1df2848e589c2880110',
+    measurementId: 'G-B6VY4QBKJB'
+  };
+  const FIRESTORE_COLLECTION = 'notebooks';
+  const USED_NAMES_COLLECTION = 'used_names';
+  const USED_CODES_COLLECTION = 'used_codes';
+  const SYNC_CODE_RE = /^[A-Z]{5}-[0-9]{5}$/;
+  const CLIENT_ID = Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8);
   const BASE_TITLE = 'دفتري';
 
   const ICON = {
@@ -1464,7 +1582,7 @@ body[data-theme="white"] .toast button{color:#ffe07a}
   }
 
   function loadState() {
-    const base = { notes: [], tasks: [], focus: [], theme: 'beige', sound: true, ownerName: '', timerMins: 25 };
+    const base = { notes: [], tasks: [], focus: [], theme: 'beige', sound: true, ownerName: '', syncCode: '', timerMins: 25, updatedAt: 0 };
     try {
       const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_KEY);
       if (!raw) return base;
@@ -1477,16 +1595,20 @@ body[data-theme="white"] .toast button{color:#ffe07a}
         theme: THEMES.includes(parsed.theme) ? parsed.theme : 'beige',
         sound: typeof parsed.sound === 'boolean' ? parsed.sound : true,
         ownerName: typeof parsed.ownerName === 'string' ? parsed.ownerName : '',
-        timerMins: Number(parsed.timerMins) >= 1 && Number(parsed.timerMins) <= 180 ? Math.round(Number(parsed.timerMins)) : 25
+        syncCode: typeof parsed.syncCode === 'string' && SYNC_CODE_RE.test(parsed.syncCode.toUpperCase()) ? parsed.syncCode.toUpperCase() : '',
+        timerMins: Number(parsed.timerMins) >= 1 && Number(parsed.timerMins) <= 180 ? Math.round(Number(parsed.timerMins)) : 25,
+        updatedAt: Number(parsed.updatedAt) > 0 ? Number(parsed.updatedAt) : 0
       };
     } catch {
       return base;
     }
   }
 
-  function saveState() {
+  function saveState(opts = {}) {
+    if (!opts.fromRemote) state.updatedAt = Date.now();
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
     renderAll();
+    if (!opts.fromRemote) scheduleCloudPush();
   }
 
   function uid() {
@@ -2105,39 +2227,29 @@ body[data-theme="white"] .toast button{color:#ffe07a}
     );
   }
 
-  $('exportBtn').addEventListener('click', async () => {
-    const pwd = await showDialog({
-      title: 'تشفير النسخة',
-      message: 'اختر كلمة مرور لحماية الملف.',
-      inputValue: '',
-      inputType: 'password',
-      placeholder: 'كلمة المرور',
-      okText: 'تصدير'
-    });
-    if (!pwd) return;
+  $('exportJsonBtn').addEventListener('click', () => {
     try {
-      const salt = crypto.getRandomValues(new Uint8Array(16));
-      const iv = crypto.getRandomValues(new Uint8Array(12));
-      const key = await deriveKey(pwd, salt);
-      const plain = new TextEncoder().encode(JSON.stringify(state));
-      const cipher = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, plain);
-      const envelope = {
-        v: 1,
-        enc: 'AES-256-GCM',
-        salt: bufToB64(salt),
-        iv: bufToB64(iv),
-        data: bufToB64(cipher)
+      const payload = {
+        notes: state.notes,
+        tasks: state.tasks,
+        focus: state.focus,
+        theme: state.theme,
+        sound: state.sound,
+        ownerName: state.ownerName,
+        syncCode: state.syncCode,
+        timerMins: state.timerMins,
+        updatedAt: state.updatedAt || Date.now()
       };
-      const blob = new Blob([JSON.stringify(envelope)], { type: 'application/json' });
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `daftari-${localDateKey()}.daftari`;
+      a.download = `daftari-${localDateKey()}.json`;
       a.click();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
-      toast('تم التصدير المشفّر');
+      toast('تم تصدير ملف JSON');
     } catch {
-      toast('تعذر التشفير');
+      toast('تعذر التصدير');
     }
   });
 
@@ -2165,16 +2277,21 @@ body[data-theme="white"] .toast button{color:#ffe07a}
           parsed = JSON.parse(new TextDecoder().decode(dec));
         }
         if (!parsed || !Array.isArray(parsed.notes) || !Array.isArray(parsed.tasks)) throw new Error();
+        const importedCode = typeof parsed.syncCode === 'string' && SYNC_CODE_RE.test(parsed.syncCode.toUpperCase())
+          ? parsed.syncCode.toUpperCase()
+          : (state.syncCode || '');
         state = {
           notes: normalizeNotes(parsed.notes),
           tasks: parsed.tasks,
           focus: Array.isArray(parsed.focus) ? parsed.focus : [],
           theme: THEMES.includes(parsed.theme) ? parsed.theme : state.theme,
           sound: typeof parsed.sound === 'boolean' ? parsed.sound : state.sound,
-          ownerName: typeof parsed.ownerName === 'string' ? parsed.ownerName : '',
-          timerMins: Number(parsed.timerMins) >= 1 && Number(parsed.timerMins) <= 180 ? Math.round(Number(parsed.timerMins)) : 25
+          ownerName: typeof parsed.ownerName === 'string' ? parsed.ownerName : state.ownerName,
+          syncCode: importedCode,
+          timerMins: Number(parsed.timerMins) >= 1 && Number(parsed.timerMins) <= 180 ? Math.round(Number(parsed.timerMins)) : 25,
+          updatedAt: Date.now()
         };
-        $('ownerNameInput').value = state.ownerName;
+        renderOwnerName();
         timer.totalSec = state.timerMins * 60;
         timer.remainingSec = timer.totalSec;
         applyTheme();
@@ -2193,14 +2310,422 @@ body[data-theme="white"] .toast button{color:#ffe07a}
   $('clearAllBtn').addEventListener('click', async () => {
     const ok = await showDialog({ title: 'مسح الكل', message: 'سيتم حذف جميع الملاحظات والمهام وسجل التركيز.', okText: 'حذف', danger: true });
     if (!ok) return;
-    state = { notes: [], tasks: [], focus: [], theme: state.theme, sound: state.sound, ownerName: state.ownerName, timerMins: state.timerMins };
+    state = { notes: [], tasks: [], focus: [], theme: state.theme, sound: state.sound, ownerName: state.ownerName, syncCode: state.syncCode, timerMins: state.timerMins, updatedAt: Date.now() };
     saveState();
     toast('تم المسح');
   });
 
-  $('ownerNameInput').addEventListener('input', e => {
-    state.ownerName = e.target.value.slice(0, 40);
+  /* ===== الحساب + المزامنة السحابية (Firebase + localStorage) ===== */
+  let db = null;
+  let syncUnsub = null;
+  let syncPushTimer = null;
+  let activeDocId = '';
+  let syncStatus = { mode: 'local', text: 'الوضع المحلي (على هذا الجهاز فقط)' };
+
+  function isFirebaseConfigured() {
+    return (
+      typeof firebase !== 'undefined' &&
+      typeof firebase.initializeApp === 'function' &&
+      typeof firebase.firestore === 'function' &&
+      FIREBASE_CONFIG &&
+      typeof FIREBASE_CONFIG.apiKey === 'string' &&
+      FIREBASE_CONFIG.apiKey.trim() !== '' &&
+      !FIREBASE_CONFIG.apiKey.startsWith('PUT_') &&
+      typeof FIREBASE_CONFIG.projectId === 'string' &&
+      FIREBASE_CONFIG.projectId.trim() !== '' &&
+      !FIREBASE_CONFIG.projectId.startsWith('PUT_')
+    );
+  }
+
+  function initFirebase() {
+    if (db) return true;
+    if (!isFirebaseConfigured()) return false;
+    try {
+      if (!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
+      db = firebase.firestore();
+      return true;
+    } catch {
+      db = null;
+      return false;
+    }
+  }
+
+  function formatSyncCodeInput(raw) {
+    const clean = String(raw || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+    let letters = '';
+    let digits = '';
+    for (const ch of clean) {
+      if (letters.length < 5) {
+        if (ch >= 'A' && ch <= 'Z') letters += ch;
+      } else if (digits.length < 5) {
+        if (ch >= '0' && ch <= '9') digits += ch;
+      }
+    }
+    if (digits.length > 0) return `${letters}-${digits}`;
+    if (letters.length === 5 && String(raw || '').includes('-')) return `${letters}-`;
+    return letters;
+  }
+
+  function generateSyncCode() {
+    const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+    const rand = new Uint8Array(10);
+    if (window.crypto && crypto.getRandomValues) {
+      crypto.getRandomValues(rand);
+    } else {
+      for (let i = 0; i < 10; i++) rand[i] = Math.floor(Math.random() * 256);
+    }
+    let letters = '';
+    let digits = '';
+    for (let i = 0; i < 5; i++) letters += alphabet[rand[i] % alphabet.length];
+    for (let i = 5; i < 10; i++) digits += String(rand[i] % 10);
+    return `${letters}-${digits}`;
+  }
+
+  function fallbackHash(str) {
+    let h1 = 0xdeadbeef ^ str.length;
+    let h2 = 0x41c6ce57 ^ str.length;
+    for (let i = 0; i < str.length; i++) {
+      const ch = str.charCodeAt(i);
+      h1 = Math.imul(h1 ^ ch, 2654435761);
+      h2 = Math.imul(h2 ^ ch, 1597334677);
+    }
+    h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+    h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+    return 'u_' + (h2 >>> 0).toString(16).padStart(8, '0') + (h1 >>> 0).toString(16).padStart(8, '0');
+  }
+
+  async function hashKey(prefix, rawKey) {
+    try {
+      if (window.crypto && crypto.subtle && crypto.subtle.digest) {
+        const bytes = new TextEncoder().encode(rawKey);
+        const digest = await crypto.subtle.digest('SHA-256', bytes);
+        const hex = Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, '0')).join('');
+        return prefix + hex.slice(0, 40);
+      }
+    } catch {}
+    return prefix + fallbackHash(rawKey).replace(/^u_/, '');
+  }
+
+  async function computeAccountDocId(name, code) {
+    return hashKey('nb_', `${name.trim().toLowerCase()}::${code.trim().toUpperCase()}`);
+  }
+
+  async function computeNameKey(name) {
+    return hashKey('nm_', name.trim().toLowerCase());
+  }
+
+  async function claimUniqueCredentials(name, code, docId) {
+    const normCode = code.trim().toUpperCase();
+    const nameKey = await computeNameKey(name);
+    const nameRef = db.collection(USED_NAMES_COLLECTION).doc(nameKey);
+    const codeRef = db.collection(USED_CODES_COLLECTION).doc(normCode);
+    const now = Date.now();
+
+    await db.runTransaction(async tx => {
+      const [nameSnap, codeSnap] = await Promise.all([tx.get(nameRef), tx.get(codeRef)]);
+      if (nameSnap.exists && nameSnap.data().docId !== docId) {
+        const err = new Error('NAME_TAKEN');
+        err.code = 'NAME_TAKEN';
+        throw err;
+      }
+      if (codeSnap.exists && codeSnap.data().docId !== docId) {
+        const err = new Error('CODE_TAKEN');
+        err.code = 'CODE_TAKEN';
+        throw err;
+      }
+      if (!nameSnap.exists) {
+        tx.set(nameRef, { docId, createdAt: now });
+      }
+      if (!codeSnap.exists) {
+        tx.set(codeRef, { docId, createdAt: now });
+      }
+    });
+  }
+
+  function hasValidSyncCreds() {
+    return Boolean(state.ownerName && state.ownerName.trim() && state.syncCode && SYNC_CODE_RE.test(state.syncCode));
+  }
+
+  function hasAnyData(obj) {
+    return Boolean(
+      (Array.isArray(obj.notes) && obj.notes.length) ||
+      (Array.isArray(obj.tasks) && obj.tasks.length) ||
+      (Array.isArray(obj.focus) && obj.focus.length)
+    );
+  }
+
+  function setSyncStatus(mode, text) {
+    syncStatus = { mode, text };
+    const dot = $('syncDot');
+    const accDot = $('accSyncDot');
+    const accText = $('accSyncText');
+    if (dot) dot.className = 'sync-dot' + (mode && mode !== 'local' ? ' ' + mode : '');
+    if (accDot) accDot.className = 'sync-dot' + (mode && mode !== 'local' ? ' ' + mode : '');
+    if (accText) accText.textContent = text;
+  }
+
+  function renderOwnerName() {
+    const label = $('ownerNameLabel');
+    if (label) label.textContent = (state.ownerName && state.ownerName.trim()) ? state.ownerName.trim() : 'اسمك';
+    const disc = $('accDisconnectBtn');
+    if (disc) disc.hidden = !state.syncCode;
+  }
+
+  function stopCloudListener() {
+    if (syncUnsub) {
+      try { syncUnsub(); } catch {}
+      syncUnsub = null;
+    }
+    activeDocId = '';
+  }
+
+  function applyRemoteDoc(data) {
+    if (!data || typeof data !== 'object') return;
+    state = {
+      notes: normalizeNotes(data.notes),
+      tasks: Array.isArray(data.tasks) ? data.tasks : [],
+      focus: Array.isArray(data.focus) ? data.focus : [],
+      theme: THEMES.includes(data.theme) ? data.theme : state.theme,
+      sound: typeof data.sound === 'boolean' ? data.sound : state.sound,
+      ownerName: typeof data.ownerName === 'string' && data.ownerName.trim() ? data.ownerName : state.ownerName,
+      syncCode: state.syncCode,
+      timerMins: Number(data.timerMins) >= 1 && Number(data.timerMins) <= 180 ? Math.round(Number(data.timerMins)) : state.timerMins,
+      updatedAt: Number(data.updatedAt) > 0 ? Number(data.updatedAt) : Date.now()
+    };
+    if (!timer.running) {
+      timer.totalSec = state.timerMins * 60;
+      timer.remainingSec = timer.totalSec;
+    }
+    applyTheme();
+    renderSoundBtn();
+    renderOwnerName();
+    saveState({ fromRemote: true });
+    renderTimer();
+  }
+
+  function buildCloudPayload() {
+    return {
+      notes: state.notes,
+      tasks: state.tasks,
+      focus: state.focus,
+      theme: state.theme,
+      sound: state.sound,
+      ownerName: state.ownerName.trim(),
+      timerMins: state.timerMins,
+      updatedAt: state.updatedAt || Date.now(),
+      clientId: CLIENT_ID
+    };
+  }
+
+  async function pushToCloud() {
+    if (!hasValidSyncCreds()) return;
+    if (!navigator.onLine) {
+      setSyncStatus('offline', 'غير متصل — التقدم محفوظ على جهازك فقط');
+      return;
+    }
+    if (!initFirebase()) {
+      setSyncStatus('local', 'محفوظ محلياً (أضف إعدادات Firebase لتفعيل المزامنة)');
+      return;
+    }
+    try {
+      setSyncStatus('syncing', 'جاري رفع التقدم...');
+      const docId = activeDocId || await computeAccountDocId(state.ownerName, state.syncCode);
+      activeDocId = docId;
+      await db.collection(FIRESTORE_COLLECTION).doc(docId).set(buildCloudPayload(), { merge: true });
+      setSyncStatus('synced', 'متزامن مع السحابة ✓');
+    } catch {
+      setSyncStatus('error', 'تعذر الاتصال بالسحابة — التقدم محفوظ محلياً');
+    }
+  }
+
+  function scheduleCloudPush() {
+    if (!hasValidSyncCreds()) return;
+    if (!navigator.onLine) {
+      setSyncStatus('offline', 'غير متصل — التقدم محفوظ على جهازك فقط');
+      return;
+    }
+    if (!isFirebaseConfigured()) return;
+    clearTimeout(syncPushTimer);
+    syncPushTimer = setTimeout(() => { pushToCloud(); }, 650);
+  }
+
+  async function connectAndSync(interactive = false) {
+    if (!hasValidSyncCreds()) {
+      stopCloudListener();
+      setSyncStatus('local', 'الوضع المحلي (على هذا الجهاز فقط)');
+      return;
+    }
+    if (!navigator.onLine) {
+      setSyncStatus('offline', 'غير متصل — التقدم محفوظ على جهازك فقط');
+      if (interactive) toast('أنت غير متصل — تم الحفظ على جهازك');
+      return;
+    }
+    if (!initFirebase()) {
+      setSyncStatus('local', 'محفوظ محلياً (أضف إعدادات Firebase لتفعيل المزامنة)');
+      if (interactive) toast('تم الحفظ محلياً — أضف إعدادات Firebase للمزامنة');
+      return;
+    }
+
+    try {
+      setSyncStatus('syncing', 'جاري التحقق والمزامنة...');
+      const docId = await computeAccountDocId(state.ownerName, state.syncCode);
+      await claimUniqueCredentials(state.ownerName, state.syncCode, docId);
+      if (activeDocId !== docId) stopCloudListener();
+      activeDocId = docId;
+
+      const ref = db.collection(FIRESTORE_COLLECTION).doc(docId);
+      const snap = await ref.get();
+
+      if (snap.exists) {
+        const cloud = snap.data() || {};
+        const cloudTs = Number(cloud.updatedAt) || 0;
+        const localTs = Number(state.updatedAt) || 0;
+        if (!hasAnyData(state) && hasAnyData(cloud)) {
+          applyRemoteDoc(cloud);
+          if (interactive) toast('تم استرجاع تقدمك من السحابة');
+        } else if (cloudTs > localTs) {
+          applyRemoteDoc(cloud);
+          if (interactive) toast('تم تحميل أحدث نسخة من السحابة');
+        } else if (localTs > cloudTs || hasAnyData(state)) {
+          if (!state.updatedAt) {
+            state.updatedAt = Date.now();
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+          }
+          await ref.set(buildCloudPayload(), { merge: true });
+          if (interactive) toast('تم ربط الحساب ورفع تقدمك');
+        }
+      } else {
+        state.updatedAt = state.updatedAt || Date.now();
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+        await ref.set(buildCloudPayload());
+        if (interactive) toast('تم إنشاء حساب المزامنة وحفظ تقدمك');
+      }
+
+      setSyncStatus('synced', 'متزامن مع السحابة ✓');
+
+      if (!syncUnsub) {
+        syncUnsub = ref.onSnapshot(liveSnap => {
+          if (!liveSnap.exists || liveSnap.metadata.hasPendingWrites) return;
+          const data = liveSnap.data() || {};
+          if (data.clientId === CLIENT_ID) return;
+          const remoteTs = Number(data.updatedAt) || 0;
+          if (remoteTs > (Number(state.updatedAt) || 0)) {
+            applyRemoteDoc(data);
+            setSyncStatus('synced', 'تم التحديث من جهاز آخر ✓');
+          }
+        }, () => {
+          setSyncStatus('error', 'انقطعت المزامنة الحية — التقدم محفوظ محلياً');
+        });
+      }
+      return { ok: true };
+    } catch (err) {
+      if (err && err.code === 'NAME_TAKEN') {
+        stopCloudListener();
+        const msg = 'هذا الاسم مستخدم بالفعل مع رمز آخر — أدخل رمزه الصحيح أو اختر اسماً مختلفاً';
+        setSyncStatus('error', msg);
+        if (interactive) toast(msg);
+        return { ok: false, reason: 'NAME_TAKEN' };
+      }
+      if (err && err.code === 'CODE_TAKEN') {
+        stopCloudListener();
+        const msg = 'هذا الرمز مستخدم بالفعل مع اسم آخر — أدخل الاسم المطابق أو ولّد رمزاً جديداً';
+        setSyncStatus('error', msg);
+        if (interactive) toast(msg);
+        return { ok: false, reason: 'CODE_TAKEN' };
+      }
+      setSyncStatus('error', 'تعذرت المزامنة — تأكد من إعدادات Firebase وقواعد Firestore');
+      if (interactive) toast('تعذرت المزامنة — تم الحفظ على جهازك');
+      return { ok: false, reason: 'ERROR' };
+    }
+  }
+
+  $('ownerNameBtn').addEventListener('click', () => {
+    $('accNameInput').value = state.ownerName || '';
+    $('accCodeInput').value = state.syncCode || '';
+    renderOwnerName();
+    setSyncStatus(syncStatus.mode, syncStatus.text);
+    openModal('accountModal');
+    setTimeout(() => $('accNameInput').focus(), 40);
+  });
+
+  $('accCodeInput').addEventListener('input', e => {
+    const formatted = formatSyncCodeInput(e.target.value);
+    if (e.target.value !== formatted) e.target.value = formatted;
+  });
+
+  $('genCodeBtn').addEventListener('click', () => {
+    $('accCodeInput').value = generateSyncCode();
+    toast('تم توليد رمز جديد — احفظه لتستخدمه على أجهزتك');
+  });
+
+  $('accSaveBtn').addEventListener('click', async () => {
+    const name = $('accNameInput').value.trim().slice(0, 40);
+    const code = $('accCodeInput').value.trim().toUpperCase();
+    if (!name) {
+      toast('اكتب اسمك أولاً');
+      $('accNameInput').focus();
+      return;
+    }
+    if (code && !SYNC_CODE_RE.test(code)) {
+      toast('الرمز لازم يكون 5 حروف ثم - ثم 5 أرقام مثل ABCDE-12345');
+      $('accCodeInput').focus();
+      return;
+    }
+    const prevName = state.ownerName;
+    const prevCode = state.syncCode;
+    state.ownerName = name;
+    state.syncCode = code;
+    if (code) {
+      const res = await connectAndSync(true);
+      if (res && (res.reason === 'NAME_TAKEN' || res.reason === 'CODE_TAKEN')) {
+        state.ownerName = prevName;
+        state.syncCode = prevCode;
+        renderOwnerName();
+        return;
+      }
+      renderOwnerName();
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+    } else {
+      stopCloudListener();
+      renderOwnerName();
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+      setSyncStatus('local', 'الوضع المحلي (على هذا الجهاز فقط)');
+      toast('تم حفظ الاسم محلياً');
+    }
+    closeModal('accountModal');
+  });
+
+  $('accSyncNowBtn').addEventListener('click', async () => {
+    const name = $('accNameInput').value.trim().slice(0, 40);
+    const code = $('accCodeInput').value.trim().toUpperCase();
+    if (name && SYNC_CODE_RE.test(code)) {
+      state.ownerName = name;
+      state.syncCode = code;
+      renderOwnerName();
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+    }
+    if (!hasValidSyncCreds()) {
+      toast('أدخل الاسم والرمز بصيغة ABCDE-12345 أولاً');
+      return;
+    }
+    await connectAndSync(true);
+  });
+
+  $('accDisconnectBtn').addEventListener('click', () => {
+    stopCloudListener();
+    state.syncCode = '';
+    $('accCodeInput').value = '';
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+    renderOwnerName();
+    setSyncStatus('local', 'تم فصل الرمز — بياناتك لا تزال على جهازك');
+    toast('تم فصل المزامنة مع الاحتفاظ ببيانات جهازك');
+  });
+
+  window.addEventListener('online', () => {
+    if (hasValidSyncCreds()) connectAndSync(false);
+  });
+  window.addEventListener('offline', () => {
+    if (hasValidSyncCreds()) setSyncStatus('offline', 'غير متصل — التقدم محفوظ على جهازك فقط');
   });
 
   /* ===== صوت التنبيه ===== */
@@ -2332,7 +2857,9 @@ body[data-theme="white"] .toast button{color:#ffe07a}
     state.timerMins = clamped;
     timer.totalSec = clamped * 60;
     timer.remainingSec = timer.totalSec;
+    state.updatedAt = Date.now();
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+    scheduleCloudPush();
     renderTimer();
   }
 
@@ -2834,10 +3361,11 @@ body[data-theme="white"] .toast button{color:#ffe07a}
   buildHlPopover();
   applyTheme();
   renderDate();
-  $('ownerNameInput').value = state.ownerName || '';
+  renderOwnerName();
   renderSoundBtn();
   renderAll();
   renderTimer();
+  connectAndSync(false);
   // ضمان الفتح دائماً على الشاشة الرئيسية
   function goHomeScreen() {
     document.querySelectorAll('.modal.open').forEach(m => m.classList.remove('open'));
